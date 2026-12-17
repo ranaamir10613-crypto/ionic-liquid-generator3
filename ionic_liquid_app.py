@@ -255,6 +255,14 @@ for i, property_name in enumerate(PROPERTY_ORDER):
 
             slider_arguments["format"] = "%.2e"
 
+        elif property_name == "Isobaric Coefficient":
+
+            slider_arguments["step"] = (
+                upper - lower
+            ) / 100000
+
+            slider_arguments["format"] = "%.2e"
+
         slider_value = st.slider(
             property_name,
             **slider_arguments
